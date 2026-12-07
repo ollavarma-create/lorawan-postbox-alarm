@@ -19,20 +19,34 @@
 // -----------------------------------------------
 // WiFi – only needed for OTA updates
 // Overridable via NVS: nvsCfg.setWifiSSID / setWifiPass
+// Optional local credentials; never commit secrets.
+#if __has_include("secrets.local.h")
+#include "secrets.local.h"
+#endif
+#ifndef DEFAULT_WIFI_SSID
 #define DEFAULT_WIFI_SSID ""
+#endif
+#ifndef DEFAULT_WIFI_PASS
 #define DEFAULT_WIFI_PASS ""
+#endif
 
 // OTA – ArduinoOTA settings
 // Hostname is auto-generated: "postihaly-" + last 3 MAC bytes (hex)
 #define OTA_HOSTNAME_PREFIX "postihaly-"
+#ifndef OTA_PASSWORD
 #define OTA_PASSWORD ""
+#endif
 #define OTA_TIMEOUT_SEC     300
 
 // -----------------------------------------------
 // LoRaWAN keys – REPLACE WITH YOUR OWN!!
 // devEUI is auto-generated from MAC address.
+#ifndef DEFAULT_JOIN_EUI
 #define DEFAULT_JOIN_EUI 0x0000000000000000ULL
+#endif
+#ifndef DEFAULT_APP_KEY
 #define DEFAULT_APP_KEY { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }
+#endif
 
 // -----------------------------------------------
 // Microswitch – mailbox lid sensor

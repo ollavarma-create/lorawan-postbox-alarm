@@ -205,3 +205,9 @@ Send downlink command 0x02. On the next wake-up the device will connect to WiFi 
 - [First ten days of operation](images/first10days.png)
 
 Original historical materials; schematic compatibility with the current firmware has not been independently validated. Vendor datasheets and redundant screenshots are omitted.
+
+## Development and CI
+
+Copy `src/secrets.example.h` to `src/secrets.local.h` and edit the local file before flashing. This file is ignored by Git. CI builds with placeholder defaults; never flash those defaults to a deployed node. For Wi-Fi OTA, set a strong OTA password.
+
+Run `pio run` for the firmware and `node test/decoder.test.cjs` for payload regression tests. GitHub Actions runs both on pull requests and pushes to main. Tests preserve the existing payload contract; hardware validation remains separate.
