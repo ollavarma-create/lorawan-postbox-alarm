@@ -198,3 +198,10 @@ tio -b 115200 /dev/ttyACM0
 # OTA Updates
 Send downlink command 0x02. On the next wake-up the device will connect to WiFi and start ArduinoOTA server.
 
+
+## Hardware and field measurements
+
+- [Original circuit schematic](hardware/Schematics.png)
+- [First ten days of operation](images/first10days.png)
+
+Original historical materials; schematic compatibility with the current firmware has not been independently validated. Vendor datasheets and redundant screenshots are omitted.
