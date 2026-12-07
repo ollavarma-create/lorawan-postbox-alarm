@@ -1,3 +1,5 @@
+[![CI](https://github.com/ollavarma-create/lorawan-postbox-alarm/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ollavarma-create/lorawan-postbox-alarm/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 # Postihaly – LoRaWAN Mailbox Alert (ESP32-C3 SuperMini)
 
 Battery-powered mailbox alert system using **ESP32-C3 SuperMini** + RFM95W-868S2 + microswitch.
@@ -82,7 +84,7 @@ build_flags =
 upload_speed = 921600
 board_build.partitions = min_spiffs.csv
 lib_deps =
-    jgromes/RadioLib@^7.3.0
+    jgromes/RadioLib @ 7.8.1
     ArduinoOTA
 ```
 
