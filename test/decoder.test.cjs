@@ -1,0 +1,14 @@
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const vm = require("node:vm");
+const path = require("node:path");
+const ctx = vm.createContext({});
+vm.runInContext(fs.readFileSync(path.join(__dirname,"../Chirpstack/chirpstack_decoder.js"),"utf8"),ctx);
+const decode = bytes => JSON.parse(JSON.stringify(ctx.decodeUplink({bytes,fPort:1})));
+assert.deepEqual(decode([1,100]).data,{batt_v:4.2,batt_pct:100,event:"mail",mail_present:true,battery:4.2,batteryLevel:100,battery_voltage:4.2});
+assert.equal(decode([2,0]).data.mail_present,false);
+assert.equal(decode([2,50]).data.batt_v,3.6);
+assert.equal(decode([255,50]).data.event,"unknown");
+assert.equal(decode([255,50]).data.mail_present,null);
+assert.ok(decode([1]).data.error);
+console.log("Payload regression tests passed");
